@@ -1,0 +1,66 @@
+name: Deploy to GitHub Pages
+
+# Builds main and publishes it to the root of the gh-pages branch, next to
+# (never replacing) the pr-preview/ folders. Set Settings > Pages > Source to
+# "Deploy from a branch", branch gh-pages, folder / (root).
+# Live site: https://soundguyai.github.io/UnitedXRGameJam/
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish dist/ to the gh-pages root
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            rm -rf __ghpages
+            if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+              git fetch origin gh-pages
+              git worktree prune
+              git worktree add --force --detach __ghpages origin/gh-pages
+            else
+              git worktree prune
+              git worktree add --detach __ghpages
+              (cd __ghpages && git checkout --orphan gh-pages && git rm -rf . >/dev/null 2>&1 || true)
+            fi
+            cd __ghpages
+            # Replace everything except previews and git metadata.
+            find . -mindepth 1 -maxdepth 1 ! -name .git ! -name pr-preview -exec rm -rf {} +
+            cp -a ../dist/. .
+            touch .nojekyll
+            git add -A
+            if git diff --cached --quiet; then
+              echo 'site unchanged'
+              break
+            fi
+            git commit -m "Deploy main at ${GITHUB_SHA::7}"
+            if git push origin HEAD:gh-pages; then
+              break
+            fi
+            cd ..
+            [ "$attempt" = 5 ] && exit 1
+            sleep $((attempt * 5))
+          done
+          echo "Live: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_STEP_SUMMARY"
