@@ -1,0 +1,31 @@
+<style>
+  .panel-root { flex-direction: column; width: 520px; }
+  .panel-content { flex-direction: column; gap: 8px; padding: 26px; }
+  .eyebrow { color: #6b5a00; font-size: 14px; font-weight: 700; letter-spacing: 1.4px; }
+  .eyebrow:dark { color: #f5d90a; }
+  .heading { color: #1c1d20; font-size: 32px; font-weight: 700; line-height: 38px; }
+  .heading:dark { color: #fafaf7; }
+  .subtitle { color: #1c1d20; font-size: 22px; line-height: 30px; height: 150px; }
+  .subtitle:dark { color: #fafaf7; }
+  .row { flex-direction: row; gap: 10px; margin-left: 26px; margin-right: 26px; margin-bottom: 14px; }
+  .button { flex-grow: 1; }
+  .back { justify-content: flex-start; margin-left: 26px; margin-right: 26px; margin-bottom: 22px; }
+  .button-label { transform-translate-y: 1px; }
+</style>
+<Panel class="panel-root">
+  <div class="panel-content">
+    <div class="eyebrow">CONTRIBUTION VIDEO</div>
+    <div class="heading">PR 2 video</div>
+    <div id="video-subtitle" class="subtitle">...</div>
+  </div>
+  <div class="row">
+    <Button id="video-replay" class="button"><ButtonLabel class="button-label">Replay</ButtonLabel></Button>
+    <Button id="video-skip" class="button"><ButtonLabel class="button-label">Skip line</ButtonLabel></Button>
+  </div>
+  <Button id="video-back-button" class="back">
+    <ButtonIcon>
+      <ArrowLeft></ArrowLeft>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Back to Contributions</ButtonLabel>
+  </Button>
+</Panel>
