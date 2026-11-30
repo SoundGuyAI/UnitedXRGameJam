@@ -9,6 +9,10 @@ The game has a Contributions page (main menu, Contributions). It lists every mer
 3. A line in the PR description saying what the video covers.
 4. An entry in [the prompt log](../prompts/PROMPT_LOG.md).
 
+## Scope
+
+A contribution can be for the whole game or for one specific level, and each level can be designed differently. It must work on flat screens (mobile and desktop) and in XR. A design-only PR (ideas) also includes a short motion video with voice and subtitles.
+
 ## Entries so far
 
 - PR 1: project setup, menus, CI, Pages, PR previews, e2e tests. By Oded Sharon with Instinct.
