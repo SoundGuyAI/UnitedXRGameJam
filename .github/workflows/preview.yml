@@ -1,0 +1,126 @@
+name: PR preview
+
+# Builds same-repo pull requests and publishes them to
+#   https://<owner>.github.io/<repo>/pr-preview/pr-<number>/
+# on the gh-pages branch. Closing the PR removes its folder.
+# Fork PRs are skipped (no write token).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: Pull request number to (re)build the preview for
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: pr-preview-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+env:
+  PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+
+jobs:
+  deploy-preview:
+    name: Build and publish PR preview
+    if: github.event_name == 'workflow_dispatch' || (github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && format('refs/pull/{0}/merge', inputs.pr_number) || '' }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish dist/ under pr-preview/
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            rm -rf __ghpages
+            if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+              git fetch origin gh-pages
+              git worktree prune
+              git worktree add --force --detach __ghpages origin/gh-pages
+            else
+              git worktree prune
+              git worktree add --detach __ghpages
+              (cd __ghpages && git checkout --orphan gh-pages && git rm -rf . >/dev/null 2>&1 || true && touch .nojekyll)
+            fi
+            dest="__ghpages/pr-preview/pr-${PR_NUMBER}"
+            rm -rf "$dest"
+            mkdir -p "$dest"
+            cp -a dist/. "$dest"/
+            cd __ghpages
+            git add -A
+            if git diff --cached --quiet; then
+              echo 'preview unchanged'
+              break
+            fi
+            git commit -m "Preview PR #${PR_NUMBER} at ${GITHUB_SHA::7}"
+            if git push origin HEAD:gh-pages; then
+              break
+            fi
+            cd ..
+            [ "$attempt" = 5 ] && exit 1
+            sleep $((attempt * 5))
+          done
+          echo "Preview: https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pr-preview/pr-${PR_NUMBER}/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Comment the preview link on the PR
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/pr-preview/pr-${PR_NUMBER}/"
+          marker='<!-- pr-preview-link -->'
+          body="${marker}
+          Preview build: ${url}
+          Built from ${GITHUB_SHA::7}. It can take a minute or two for Pages to update."
+          existing=$(gh api "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" --jq "[.[] | select(.body | contains(\"${marker}\")) | .id][0] // empty")
+          if [ -n "$existing" ]; then
+            gh api -X PATCH "repos/${GITHUB_REPOSITORY}/issues/comments/${existing}" -f body="$body"
+          else
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/comments" -f body="$body"
+          fi
+
+  remove-preview:
+    name: Remove PR preview
+    if: github.event_name == 'pull_request' && github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete pr-preview/pr-N from gh-pages
+        run: |
+          set -euo pipefail
+          git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1 || { echo 'no gh-pages yet'; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch origin gh-pages
+            git worktree prune
+            rm -rf __ghpages
+            git worktree add --force --detach __ghpages origin/gh-pages
+            cd __ghpages
+            rm -rf "pr-preview/pr-${PR_NUMBER}"
+            git add -A
+            if git diff --cached --quiet; then
+              echo 'nothing to remove'
+              break
+            fi
+            git commit -m "Remove preview for PR #${PR_NUMBER}"
+            if git push origin HEAD:gh-pages; then
+              break
+            fi
+            cd ..
+            [ "$attempt" = 5 ] && exit 1
+            sleep $((attempt * 5))
+          done
