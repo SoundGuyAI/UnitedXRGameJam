@@ -44,6 +44,7 @@ declare global {
 }
 
 export const LEVEL_COUNT = 6;
+export const GITHUB_URL = 'https://github.com/SoundGuyAI/UnitedXRGameJam';
 const PANEL_IDS: Record<Screen, string> = {
   main: 'main-menu-panel',
   levels: 'level-select-panel',
@@ -82,6 +83,10 @@ export class MenuSystem extends createSystem({}) {
     click(levels?.getElementById('back-to-menu-button'), () => this.show('main'));
     click(level?.getElementById('level-back-button'), () => this.show('main'));
     click(levels?.getElementById('intro-button'), () => this.openIntro());
+    click(main?.getElementById('intro-main-button'), () => this.openIntro());
+    click(main?.getElementById('github-button'), () => {
+      window.open(GITHUB_URL, '_blank', 'noopener');
+    });
     click(intro?.getElementById('intro-back-button'), () => this.show('main'));
     click(intro?.getElementById('intro-replay'), () => this.intro.start());
     click(intro?.getElementById('intro-skip'), () => this.intro.next());
