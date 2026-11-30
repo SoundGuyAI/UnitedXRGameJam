@@ -1,0 +1,38 @@
+<style>
+  .panel-root { flex-direction: column; width: 520px; }
+  .panel-content { flex-direction: column; gap: 8px; padding: 26px; }
+  .heading { color: #1c1d20; font-size: 32px; font-weight: 700; line-height: 38px; }
+  .heading:dark { color: #fafaf7; }
+  .row { flex-direction: row; gap: 10px; margin-left: 26px; margin-right: 26px; margin-bottom: 10px; }
+  .intro { justify-content: flex-start; margin-left: 26px; margin-right: 26px; margin-bottom: 14px; }
+  .button { flex-grow: 1; }
+  .back { justify-content: flex-start; margin-left: 26px; margin-right: 26px; margin-bottom: 22px; margin-top: 8px; }
+  .button-label { transform-translate-y: 1px; }
+</style>
+<Panel class="panel-root">
+  <div class="panel-content">
+    <div class="heading">Select a level</div>
+  </div>
+  <Button id="intro-button" class="intro">
+    <ButtonIcon>
+      <Info></Info>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Intro: how this jam works</ButtonLabel>
+  </Button>
+  <div class="row">
+    <Button id="level-1" class="button"><ButtonLabel class="button-label">Level 1</ButtonLabel></Button>
+    <Button id="level-2" class="button"><ButtonLabel class="button-label">Level 2</ButtonLabel></Button>
+    <Button id="level-3" class="button"><ButtonLabel class="button-label">Level 3</ButtonLabel></Button>
+  </div>
+  <div class="row">
+    <Button id="level-4" class="button"><ButtonLabel class="button-label">Level 4</ButtonLabel></Button>
+    <Button id="level-5" class="button"><ButtonLabel class="button-label">Level 5</ButtonLabel></Button>
+    <Button id="level-6" class="button"><ButtonLabel class="button-label">Level 6</ButtonLabel></Button>
+  </div>
+  <Button id="back-to-menu-button" class="back">
+    <ButtonIcon>
+      <ArrowLeft></ArrowLeft>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Main Menu</ButtonLabel>
+  </Button>
+</Panel>
