@@ -43,3 +43,7 @@ pids/
 .cursor/mcp.json
 .vscode/mcp.json
 .codex/config.toml
+
+# Playwright
+test-results/
+playwright-report/
