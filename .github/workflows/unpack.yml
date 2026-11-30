@@ -1,8 +1,5 @@
 name: Unpack bootstrap
 on:
-  push:
-    branches: [main]
-    paths: ['bootstrap.tgz']
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,8 +11,8 @@ jobs:
       - name: Unpack and commit
         run: |
           set -euo pipefail
-          tar xzf bootstrap.tgz
-          rm bootstrap.tgz
+          tar xzf 2-bootstrap.tgz
+          rm 2-bootstrap.tgz
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
