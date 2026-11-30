@@ -2,7 +2,7 @@ name: unpack-bootstrap
 on:
   push:
     branches: [SoundGuyAiAgents-patch-1]
-    paths: ['**.tgz']
+    paths: ['bootstrap.b64']
 permissions:
   contents: write
 jobs:
@@ -11,7 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          for f in *bootstrap.tgz; do tar xzf "$f"; git rm -q -f "$f"; done
+          base64 -d bootstrap.b64 | tar xz
+          git rm -q -f bootstrap.b64
           git config user.name "unpack-bot"; git config user.email "bot@users.noreply.github.com"
           git add -A
           git commit -m "Unpack e2e harness files" || true
