@@ -1,0 +1,22 @@
+<style>
+  .panel-root { flex-direction: column; width: 520px; }
+  .panel-content { flex-direction: column; gap: 8px; padding: 26px; }
+  .heading { color: #1c1d20; font-size: 32px; font-weight: 700; line-height: 38px; }
+  .heading:dark { color: #fafaf7; }
+  .body { color: #3a3b40; font-size: 20px; line-height: 27px; }
+  .body:dark { color: #dddfe3; }
+  .button { justify-content: flex-start; margin-left: 26px; margin-right: 26px; margin-bottom: 22px; }
+  .button-label { transform-translate-y: 1px; }
+</style>
+<Panel class="panel-root">
+  <div class="panel-content">
+    <div id="level-title" class="heading">Level</div>
+    <div class="body">This level is empty for now.</div>
+  </div>
+  <Button id="level-back-button" class="button">
+    <ButtonIcon>
+      <House></House>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Return to Main Menu</ButtonLabel>
+  </Button>
+</Panel>
