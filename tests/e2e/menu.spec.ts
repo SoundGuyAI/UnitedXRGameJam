@@ -59,3 +59,37 @@ test.describe('Quest browser', () => {
     expect(s?.startLabel).toBe('Start Game (Flat)');
   });
 });
+
+test('intro level shows subtitles line by line and Return goes back', async ({ page }) => {
+  await load(page);
+  const api = () => page.evaluate(() => window.__UJAM__);
+  await page.evaluate(() => window.__UJAM__?.actions.start());
+  await page.evaluate(() => window.__UJAM__?.actions.openIntro());
+  let s = await api();
+  expect(s?.screen).toBe('intro');
+  expect(s?.introLine).toBe(0);
+  expect(s?.introSubtitle).toContain('Welcome to the UnitedXR Unofficial Game Jam');
+  await page.evaluate(() => window.__UJAM__?.actions.nextIntro());
+  s = await api();
+  expect(s?.introLine).toBe(1);
+  await page.evaluate(() => window.__UJAM__?.actions.backToMenu());
+  s = await api();
+  expect(s?.screen).toBe('main');
+  expect(s?.introPlaying).toBe(false);
+});
+
+test('all 8 intro voice clips and the background art are served', async ({ page, request, baseURL }) => {
+  await load(page);
+  for (let i = 1; i <= 8; i++) {
+    const res = await request.get(`${baseURL}/audio/intro-0${i}.mp3`);
+    expect(res.ok(), `intro-0${i}.mp3`).toBeTruthy();
+  }
+  const art = await request.get(`${baseURL}/art/jam-background.jpg`);
+  expect(art.ok()).toBeTruthy();
+});
+
+test('flat screen shows the game jam background, background is on in 2D', async ({ page }) => {
+  await load(page);
+  const s = await page.evaluate(() => window.__UJAM__);
+  expect(s?.backdropVisible).toBe(true);
+});

@@ -1,5 +1,8 @@
 <style>
   .panel-root { flex-direction: column; width: 520px; }
+  .banner { flex-direction: column; align-items: center; justify-content: center; padding: 18px; background-color: #3b1d6e; border-radius: 12px; margin-top: 12px; margin-left: 12px; margin-right: 12px; }
+  .banner-top { color: #f5d90a; font-size: 14px; font-weight: 700; letter-spacing: 3px; }
+  .banner-title { color: #ffffff; font-size: 30px; font-weight: 700; line-height: 36px; text-align: center; }
   .panel-content { flex-direction: column; gap: 8px; padding: 26px; }
   .eyebrow { color: #6b5a00; font-size: 14px; font-weight: 700; letter-spacing: 1.4px; }
   .eyebrow:dark { color: #f5d90a; }
@@ -9,6 +12,10 @@
   .button-label { transform-translate-y: 1px; }
 </style>
 <Panel class="panel-root">
+  <div id="jam-banner" class="banner">
+    <div class="banner-top">UNITEDXR</div>
+    <div class="banner-title">Unofficial Game Jam</div>
+  </div>
   <div class="panel-content">
     <div class="eyebrow">UNITEDXR</div>
     <div class="heading">welcome to the UnitedXR Unofficial Game Jam</div>

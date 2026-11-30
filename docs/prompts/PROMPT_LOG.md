@@ -15,3 +15,10 @@ Newest entries at the bottom. Rules are in [README.md](README.md).
 - **Agent:** Instinct (task agent)
 - **Prompt:** Also add a docs file that asks agents to list the prompts and who contributed them.
 - **Result:** Added `docs/prompts/README.md` (the rules) and this log.
+
+## 2026-11-30: e2e harness and intro level
+
+- **Contributor:** Oded Sharon
+- **Agent:** Instinct (task agent)
+- **Prompt:** Add CI/CD and an e2e harness to PR 1 and merge it once it passes. Make PR 2 with a preview link: an intro level that explains in voice and subtitles the concept of this jam, where people connect their cloud agents to the repo and push PRs for me to test and merge. Also add a banner with the jam name on the first page, and a concept-art visual of people doing a game jam as the background on the flat screen. Note in AGENTS.md that e2e must be sharded if a shard ever takes more than 5 minutes.
+- **Result:** PR 1: Playwright e2e job in CI, merged. PR 2: intro level (8 voice clips, Sulafat voice, plus subtitles), title banner on the main menu, game-jam background art on the flat screen (`public/art/jam-background.jpg`), e2e tests for all of it, the sharding rule.

@@ -14,3 +14,7 @@ Concept art is direction, not final art. Only add images the owner asked to keep
 | 4 | [level-4](level-4/index.md) | no art yet |
 | 5 | [level-5](level-5/index.md) | no art yet |
 | 6 | [level-6](level-6/index.md) | no art yet |
+
+## Shared art
+
+- [`public/art/jam-background.jpg`](../../../public/art/jam-background.jpg): people at a game jam with AI helper robots. Used as the flat-screen background (hidden in XR). Made by Instinct with an image model for Oded Sharon, prompt in the [prompt log](../../prompts/PROMPT_LOG.md).

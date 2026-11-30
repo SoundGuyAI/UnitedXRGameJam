@@ -163,6 +163,30 @@
       }
     },
     {
+      "id": "intro-panel",
+      "name": "Intro Panel",
+      "content": {
+        "type": "asset",
+        "asset": "intro-panel"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          -2.2
+        ],
+        "rotationDeg": [
+          -6,
+          0,
+          0
+        ],
+        "scale": 0.46
+      },
+      "components": {
+        "RayInteractable": {}
+      }
+    },
+    {
       "id": "gallery-set",
       "name": "Gallery Set",
       "content": {
