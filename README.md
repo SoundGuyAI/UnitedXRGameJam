@@ -25,13 +25,14 @@ npm install
 npm run dev        # dev server with the IWER XR emulator
 npm run typecheck
 npm run build      # outputs dist/
+npm run test:e2e   # Playwright smoke tests (builds, serves dist/, needs Chrome)
 ```
 
 Node 22.12 or newer (see `.nvmrc`).
 
 ## How it ships
 
-- `ci.yml`: typecheck and build on every PR and on `main`.
+- `ci.yml`: typecheck, build and Playwright e2e tests on every PR and on `main`. The live site only deploys from `main`, after a PR that passed CI is merged.
 - `preview.yml`: every PR is built and published to `gh-pages` under `pr-preview/pr-<number>/`, and removed when the PR closes.
 - `pages.yml`: pushes to `main` are built and published to the root of the `gh-pages` branch.
 
