@@ -29,3 +29,10 @@ Newest entries at the bottom. Rules are in [README.md](README.md).
 - **Agent:** Instinct (task agent)
 - **Prompt:** On the front page add a link to GitHub and a button that leads to the intro, and mention the instructions on what to do: the idea is for anyone to build something during UnitedXR, for example while waiting in transit or during a boring part of a panel. Add a contributions page to the game and mention it in the instructions. Add a note in AGENTS.md and the PR 2 description that each feature/PR should include a motion graphic or other video with voice and subtitles, shown in the game in a contributions section that lists who contributed what (PR 2 lists the intro and graphics). Add a QR code on the main page for people to scan at the event; it must show on his phone.
 - **Result:** Instructions text, Intro, Contributions and GitHub buttons on the main menu. Contributions page and PR 2 video (5 Sulafat voice clips, animated card backdrop, subtitles). QR code to the live site, visible on phones. Rule in AGENTS.md and `docs/contributions/README.md`.
+
+## 2026-11-30: design PR video, scope and platforms
+
+- **Contributor:** Oded Sharon
+- **Agent:** Instinct (task agent)
+- **Prompt:** Design PRs (ideas) should also include a short motion video. Contributors can add things for the whole game or for specific levels, and each level can be designed differently. The game must work on flat screens (mobile and desktop) and in XR. Add this to AGENTS.md and the docs, and update PR 2.
+- **Result:** Rules added to `AGENTS.md`, `docs/design/README.md` and `docs/contributions/README.md`.
