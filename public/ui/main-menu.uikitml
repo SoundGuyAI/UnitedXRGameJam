@@ -21,7 +21,7 @@
   <div class="panel-content">
     <div class="heading">welcome to the UnitedXR Unofficial Game Jam</div>
   </div>
-  <div id="main-instructions" class="body">Build something during UnitedXR, in transit or in a boring part of a panel. Connect your cloud agent to the GitHub repo, tell it what to build, and it opens a pull request with a live preview link. Open Intro to hear how it works.</div>
+  <div id="main-instructions" class="body">Build something during UnitedXR, in transit or in a boring part of a panel. Connect your cloud agent to the GitHub repo, tell it what to build, and it opens a pull request with a live preview link. Open Intro to hear how it works, and Contributions to see what was added and by whom.</div>
   <Button id="start-button" class="button">
     <ButtonIcon>
       <Play></Play>
@@ -33,6 +33,12 @@
       <Info></Info>
     </ButtonIcon>
     <ButtonLabel class="button-label">Intro: how this jam works</ButtonLabel>
+  </Button>
+  <Button id="contrib-main-button" class="button">
+    <ButtonIcon>
+      <Users></Users>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Contributions</ButtonLabel>
   </Button>
   <Button id="github-button" class="button">
     <ButtonIcon>

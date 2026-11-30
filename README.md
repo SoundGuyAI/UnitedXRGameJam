@@ -41,3 +41,7 @@ GitHub Pages must be set to deploy from the `gh-pages` branch, root folder (Sett
 ## Screens
 
 Main menu, then Start Game, then a level select with 6 empty levels. Each level has a button back to the main menu. The Enter XR button shows on desktop and Quest browsers and is hidden on phones. In the Quest browser the start button reads "Start Game (Flat)" until you enter VR.
+
+## Contributions
+
+The game has a Contributions page. Every PR adds an entry and a short video with voice and subtitles, see [docs/contributions](docs/contributions/README.md).

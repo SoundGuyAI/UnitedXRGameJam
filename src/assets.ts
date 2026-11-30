@@ -32,4 +32,6 @@ export default defineAssets({
   'level-select-panel': uikitml('level-select.uikitml', 'Level Select Panel'),
   'level-panel': uikitml('level.uikitml', 'Level Panel'),
   'intro-panel': uikitml('intro.uikitml', 'Intro Panel'),
+  'contrib-panel': uikitml('contrib.uikitml', 'Contributions Panel'),
+  'video-panel': uikitml('video.uikitml', 'Video Panel'),
 });

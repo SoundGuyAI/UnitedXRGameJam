@@ -93,3 +93,47 @@ test('flat screen shows the game jam background, background is on in 2D', async 
   const s = await page.evaluate(() => window.__UJAM__);
   expect(s?.backdropVisible).toBe(true);
 });
+
+test('contributions page lists PR 1 and PR 2, and the PR 2 video plays with subtitles', async ({ page }) => {
+  await load(page);
+  await page.evaluate(() => window.__UJAM__?.actions.openContrib());
+  let s = await page.evaluate(() => window.__UJAM__);
+  expect(s?.screen).toBe('contrib');
+  expect(s?.contribText).toContain('PR 1');
+  expect(s?.contribText).toContain('PR 2');
+  expect(s?.contribText).toContain('Intro level');
+  await page.evaluate(() => window.__UJAM__?.actions.openVideo());
+  s = await page.evaluate(() => window.__UJAM__);
+  expect(s?.screen).toBe('video');
+  expect(s?.videoLine).toBe(0);
+  await page.evaluate(() => window.__UJAM__?.actions.nextVideo());
+  s = await page.evaluate(() => window.__UJAM__);
+  expect(s?.videoLine).toBe(1);
+  expect(s?.videoSubtitle).toContain('intro level');
+});
+
+test('video clips are served', async ({ page, request, baseURL }) => {
+  await load(page);
+  for (let i = 1; i <= 5; i++) {
+    expect((await request.get(`${baseURL}/audio/pr2-${i}.mp3`)).ok()).toBeTruthy();
+  }
+});
+
+test('QR code is visible on the main page at a phone viewport and hidden on other screens', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await load(page);
+  const qr = page.locator('#ujam-qr');
+  await expect(qr).toBeVisible();
+  const box = await qr.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.x).toBeGreaterThanOrEqual(0);
+  expect(box!.x + box!.width).toBeLessThanOrEqual(390);
+  expect(box!.y + box!.height).toBeLessThanOrEqual(844);
+  const loaded = await page.evaluate(() => {
+    const img = document.querySelector('#ujam-qr img') as HTMLImageElement;
+    return img.complete && img.naturalWidth > 0;
+  });
+  expect(loaded).toBe(true);
+  await page.evaluate(() => window.__UJAM__?.actions.start());
+  await expect(qr).toBeHidden();
+});

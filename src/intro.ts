@@ -10,11 +10,14 @@ export const INTRO_LINES: readonly string[] = [
   "Every level you see here started as somebody's prompt. Pick a level, or send in your own. Good luck.",
 ];
 
-const clipUrl = (i: number): string =>
-  `${import.meta.env.BASE_URL}audio/intro-${String(i + 1).padStart(2, '0')}.mp3`;
+export const audioUrl = (name: string): string =>
+  `${import.meta.env.BASE_URL}audio/${name}.mp3`;
+
+const introClip = (i: number): string =>
+  audioUrl(`intro-${String(i + 1).padStart(2, '0')}`);
 
 /** Plays the lines in order. Falls back to a timer when audio cannot play. */
-export class IntroPlayer {
+export class ClipPlayer {
   line = -1;
   playing = false;
   audioStarted = 0;
@@ -22,7 +25,11 @@ export class IntroPlayer {
   private timer: ReturnType<typeof setTimeout> | null = null;
   private token = 0;
 
-  constructor(private onChange: (line: number, playing: boolean) => void) {}
+  constructor(
+    private onChange: (line: number, playing: boolean) => void,
+    private lines: readonly string[] = INTRO_LINES,
+    private clipFor: (i: number) => string = introClip,
+  ) {}
 
   start(): void {
     this.go(0);
@@ -55,7 +62,7 @@ export class IntroPlayer {
     this.token++;
     const token = this.token;
     this.clear();
-    if (i >= INTRO_LINES.length) {
+    if (i >= this.lines.length) {
       this.playing = false;
       this.onChange(this.line, this.playing);
       return;
@@ -68,11 +75,11 @@ export class IntroPlayer {
     };
     const fallback = () => {
       if (token !== this.token || this.timer != null) return;
-      const ms = Math.max(2500, INTRO_LINES[i].length * 70);
+      const ms = Math.max(2500, this.lines[i].length * 70);
       this.timer = setTimeout(advance, ms);
     };
     try {
-      const audio = new Audio(clipUrl(i));
+      const audio = new Audio(this.clipFor(i));
       this.audio = audio;
       audio.onended = advance;
       audio.onerror = fallback;
@@ -87,3 +94,5 @@ export class IntroPlayer {
     }
   }
 }
+
+export const IntroPlayer = ClipPlayer;
