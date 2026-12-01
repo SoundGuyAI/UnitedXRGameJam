@@ -108,7 +108,7 @@
           0,
           0
         ],
-        "scale": 0.46
+        "scale": 0.4
       },
       "components": {
         "RayInteractable": {}
@@ -144,6 +144,78 @@
       "content": {
         "type": "asset",
         "asset": "level-panel"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          -2.2
+        ],
+        "rotationDeg": [
+          -6,
+          0,
+          0
+        ],
+        "scale": 0.46
+      },
+      "components": {
+        "RayInteractable": {}
+      }
+    },
+    {
+      "id": "intro-panel",
+      "name": "Intro Panel",
+      "content": {
+        "type": "asset",
+        "asset": "intro-panel"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          -2.2
+        ],
+        "rotationDeg": [
+          -6,
+          0,
+          0
+        ],
+        "scale": 0.46
+      },
+      "components": {
+        "RayInteractable": {}
+      }
+    },
+    {
+      "id": "video-panel",
+      "name": "Video Panel",
+      "content": {
+        "type": "asset",
+        "asset": "video-panel"
+      },
+      "transform": {
+        "position": [
+          0,
+          1.6,
+          -2.2
+        ],
+        "rotationDeg": [
+          -6,
+          0,
+          0
+        ],
+        "scale": 0.46
+      },
+      "components": {
+        "RayInteractable": {}
+      }
+    },
+    {
+      "id": "contrib-panel",
+      "name": "Contrib Panel",
+      "content": {
+        "type": "asset",
+        "asset": "contrib-panel"
       },
       "transform": {
         "position": [
