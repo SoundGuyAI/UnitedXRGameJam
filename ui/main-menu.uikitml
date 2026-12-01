@@ -1,23 +1,50 @@
 <style>
   .panel-root { flex-direction: column; width: 520px; }
+  .banner { flex-direction: column; align-items: center; justify-content: center; padding: 18px; background-color: #3b1d6e; border-radius: 12px; margin-top: 12px; margin-left: 12px; margin-right: 12px; }
+  .banner-top { color: #f5d90a; font-size: 14px; font-weight: 700; letter-spacing: 3px; }
+  .banner-title { color: #ffffff; font-size: 30px; font-weight: 700; line-height: 36px; text-align: center; }
   .panel-content { flex-direction: column; gap: 8px; padding: 26px; }
   .eyebrow { color: #6b5a00; font-size: 14px; font-weight: 700; letter-spacing: 1.4px; }
   .eyebrow:dark { color: #f5d90a; }
   .heading { color: #1c1d20; font-size: 32px; font-weight: 700; line-height: 38px; }
   .heading:dark { color: #fafaf7; }
+  .body { color: #3a3b40; font-size: 18px; line-height: 25px; margin-left: 26px; margin-right: 26px; margin-bottom: 14px; }
+  .body:dark { color: #dddfe3; }
   .button { justify-content: flex-start; margin-left: 26px; margin-right: 26px; margin-bottom: 14px; }
   .button-label { transform-translate-y: 1px; }
 </style>
 <Panel class="panel-root">
+  <div id="jam-banner" class="banner">
+    <div class="banner-top">UNITEDXR</div>
+    <div class="banner-title">Unofficial Game Jam</div>
+  </div>
   <div class="panel-content">
-    <div class="eyebrow">UNITEDXR</div>
     <div class="heading">welcome to the UnitedXR Unofficial Game Jam</div>
   </div>
+  <div id="main-instructions" class="body">Build something during UnitedXR, in transit or in a boring part of a panel. Connect your cloud agent to the GitHub repo, tell it what to build, and it opens a pull request with a live preview link. Open Intro to hear how it works, and Contributions to see what was added and by whom.</div>
   <Button id="start-button" class="button">
     <ButtonIcon>
       <Play></Play>
     </ButtonIcon>
     <ButtonLabel id="start-label" class="button-label">Start Game</ButtonLabel>
+  </Button>
+  <Button id="intro-main-button" class="button">
+    <ButtonIcon>
+      <Info></Info>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Intro: how this jam works</ButtonLabel>
+  </Button>
+  <Button id="contrib-main-button" class="button">
+    <ButtonIcon>
+      <Users></Users>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">Contributions</ButtonLabel>
+  </Button>
+  <Button id="github-button" class="button">
+    <ButtonIcon>
+      <Github></Github>
+    </ButtonIcon>
+    <ButtonLabel class="button-label">GitHub: build and send a PR</ButtonLabel>
   </Button>
   <Button id="xr-button" class="button">
     <ButtonIcon>
